@@ -9,6 +9,25 @@
       font-size: 10.6px;
       fill: #c9d1d9;
     }
+    .bg-ascii {
+      font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+    }
+    .bg-dim  { fill: #262626; }
+    .bg-mid  { fill: #444444; }
+    .bg-head { fill: #737373; }
+    .layer-far  { opacity: 0.35; }
+    .layer-mid  { opacity: 0.55; }
+    .layer-near { opacity: 0.78; }
+    .rain {
+      animation-name: ascii-fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    @keyframes ascii-fall {
+      from { transform: translateY(0px); }
+      to   { transform: translateY(448px); }
+    }
     .hdr  { fill: #ffffff; font-weight: 700; }
     .key  { fill: #8b949e; }
     .cc   { fill: #3b424c; }
@@ -16,7 +35,454 @@
     .sep  { fill: #30363d; }
   </style>
 
-  <rect x="0.5" y="0.5" width="979" height="429" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <defs>
+    <clipPath id="card-clip">
+      <rect x="1" y="1" width="978" height="428" rx="11.5"/>
+    </clipPath>
+    <radialGradient id="bg-glow" cx="20%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#161618"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </radialGradient>
+    <linearGradient id="readability-scrim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d1117" stop-opacity="0.18"/>
+      <stop offset="36%" stop-color="#0d1117" stop-opacity="0.28"/>
+      <stop offset="42%" stop-color="#0d1117" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0.44"/>
+    </linearGradient>
+    <g id="s0">
+      <text y="12" class="bg-mid">+</text>
+      <text y="26" class="bg-head">@</text>
+      <text y="40" class="bg-dim">:</text>
+      <text y="82" class="bg-dim">`</text>
+      <text y="96" class="bg-dim">:</text>
+      <text y="110" class="bg-dim">.</text>
+      <text y="124" class="bg-dim">`</text>
+      <text y="138" class="bg-dim">-</text>
+      <text y="166" class="bg-dim">;</text>
+      <text y="194" class="bg-mid">*</text>
+      <text y="208" class="bg-mid">=</text>
+      <text y="222" class="bg-mid">\</text>
+      <text y="236" class="bg-mid">+</text>
+      <text y="250" class="bg-head">%</text>
+      <text y="264" class="bg-dim">`</text>
+      <text y="278" class="bg-dim">~</text>
+      <text y="292" class="bg-dim">.</text>
+      <text y="320" class="bg-dim">`</text>
+      <text y="334" class="bg-dim">-</text>
+      <text y="362" class="bg-dim">~</text>
+      <text y="376" class="bg-dim">:</text>
+      <text y="390" class="bg-dim">,</text>
+      <text y="418" class="bg-mid">/</text>
+      <text y="432" class="bg-mid">1</text>
+      <text y="446" class="bg-mid">+</text>
+    </g>
+    <g id="s1">
+      <text y="12" class="bg-dim">~</text>
+      <text y="26" class="bg-dim">~</text>
+      <text y="40" class="bg-dim">-</text>
+      <text y="82" class="bg-dim">;</text>
+      <text y="96" class="bg-dim">,</text>
+      <text y="110" class="bg-dim">`</text>
+      <text y="124" class="bg-dim">,</text>
+      <text y="180" class="bg-dim">.</text>
+      <text y="194" class="bg-mid">0</text>
+      <text y="208" class="bg-mid">*</text>
+      <text y="222" class="bg-mid">&lt;</text>
+      <text y="236" class="bg-mid">=</text>
+      <text y="250" class="bg-head">1</text>
+      <text y="264" class="bg-dim">~</text>
+      <text y="278" class="bg-dim">'</text>
+      <text y="292" class="bg-mid">&lt;</text>
+      <text y="306" class="bg-mid">{</text>
+      <text y="320" class="bg-mid">&gt;</text>
+      <text y="334" class="bg-mid">\</text>
+      <text y="348" class="bg-head">$</text>
+      <text y="362" class="bg-dim">-</text>
+      <text y="390" class="bg-dim">`</text>
+      <text y="404" class="bg-dim">;</text>
+      <text y="418" class="bg-dim">:</text>
+    </g>
+    <g id="s2">
+      <text y="12" class="bg-dim">`</text>
+      <text y="26" class="bg-dim">'</text>
+      <text y="40" class="bg-dim">.</text>
+      <text y="68" class="bg-dim">-</text>
+      <text y="96" class="bg-mid">*</text>
+      <text y="110" class="bg-mid">/</text>
+      <text y="124" class="bg-mid">=</text>
+      <text y="138" class="bg-mid">&lt;</text>
+      <text y="152" class="bg-head">#</text>
+      <text y="166" class="bg-dim">-</text>
+      <text y="208" class="bg-dim">:</text>
+      <text y="236" class="bg-dim">,</text>
+      <text y="250" class="bg-dim">;</text>
+      <text y="264" class="bg-dim">.</text>
+      <text y="278" class="bg-dim">'</text>
+      <text y="292" class="bg-dim">~</text>
+      <text y="334" class="bg-mid">=</text>
+      <text y="348" class="bg-mid">+</text>
+      <text y="362" class="bg-mid">|</text>
+      <text y="376" class="bg-mid">+</text>
+      <text y="390" class="bg-head">=</text>
+      <text y="418" class="bg-dim">'</text>
+    </g>
+    <g id="s3">
+      <text y="26" class="bg-dim">`</text>
+      <text y="68" class="bg-mid">0</text>
+      <text y="82" class="bg-mid">}</text>
+      <text y="96" class="bg-mid">}</text>
+      <text y="110" class="bg-mid">+</text>
+      <text y="124" class="bg-head">&gt;</text>
+      <text y="138" class="bg-dim">~</text>
+      <text y="152" class="bg-dim">'</text>
+      <text y="166" class="bg-dim">,</text>
+      <text y="180" class="bg-dim">.</text>
+      <text y="194" class="bg-dim">,</text>
+      <text y="208" class="bg-dim">.</text>
+      <text y="222" class="bg-dim">.</text>
+      <text y="236" class="bg-dim">.</text>
+      <text y="264" class="bg-dim">,</text>
+      <text y="278" class="bg-dim">'</text>
+      <text y="292" class="bg-dim">;</text>
+      <text y="334" class="bg-dim">,</text>
+      <text y="376" class="bg-mid">+</text>
+      <text y="390" class="bg-mid">/</text>
+      <text y="404" class="bg-mid">/</text>
+      <text y="418" class="bg-mid">{</text>
+      <text y="432" class="bg-head">&amp;</text>
+      <text y="446" class="bg-dim">`</text>
+    </g>
+    <g id="s4">
+      <text y="12" class="bg-mid">}</text>
+      <text y="26" class="bg-mid">*</text>
+      <text y="40" class="bg-mid">0</text>
+      <text y="54" class="bg-head">1</text>
+      <text y="68" class="bg-mid">+</text>
+      <text y="82" class="bg-mid">+</text>
+      <text y="96" class="bg-head">@</text>
+      <text y="110" class="bg-dim">;</text>
+      <text y="124" class="bg-dim">-</text>
+      <text y="138" class="bg-dim">:</text>
+      <text y="152" class="bg-dim">:</text>
+      <text y="166" class="bg-dim">.</text>
+      <text y="222" class="bg-dim">'</text>
+      <text y="236" class="bg-dim">`</text>
+      <text y="264" class="bg-dim">.</text>
+      <text y="292" class="bg-dim">'</text>
+      <text y="306" class="bg-mid">=</text>
+      <text y="320" class="bg-mid">&lt;</text>
+      <text y="334" class="bg-mid">}</text>
+      <text y="348" class="bg-mid">}</text>
+      <text y="362" class="bg-head">+</text>
+      <text y="390" class="bg-dim">,</text>
+      <text y="404" class="bg-dim">.</text>
+      <text y="418" class="bg-dim">.</text>
+      <text y="446" class="bg-mid">|</text>
+    </g>
+    <g id="s5">
+      <text y="12" class="bg-dim">:</text>
+      <text y="40" class="bg-dim">:</text>
+      <text y="68" class="bg-dim">:</text>
+      <text y="96" class="bg-mid">]</text>
+      <text y="110" class="bg-mid">+</text>
+      <text y="124" class="bg-mid">]</text>
+      <text y="138" class="bg-mid">]</text>
+      <text y="152" class="bg-head">0</text>
+      <text y="166" class="bg-dim">`</text>
+      <text y="194" class="bg-dim">~</text>
+      <text y="222" class="bg-dim">~</text>
+      <text y="236" class="bg-dim">`</text>
+      <text y="250" class="bg-dim">-</text>
+      <text y="264" class="bg-dim">:</text>
+      <text y="278" class="bg-dim">:</text>
+      <text y="292" class="bg-dim">,</text>
+      <text y="306" class="bg-dim">;</text>
+      <text y="362" class="bg-dim">;</text>
+      <text y="376" class="bg-mid">&gt;</text>
+      <text y="390" class="bg-mid">1</text>
+      <text y="404" class="bg-mid">[</text>
+      <text y="418" class="bg-mid">}</text>
+      <text y="432" class="bg-head">$</text>
+      <text y="446" class="bg-dim">.</text>
+    </g>
+    <g id="s6">
+      <text y="12" class="bg-dim">:</text>
+      <text y="40" class="bg-mid">\</text>
+      <text y="54" class="bg-mid">=</text>
+      <text y="68" class="bg-mid">=</text>
+      <text y="82" class="bg-mid">]</text>
+      <text y="96" class="bg-head">@</text>
+      <text y="110" class="bg-mid">}</text>
+      <text y="124" class="bg-head">%</text>
+      <text y="138" class="bg-dim">-</text>
+      <text y="152" class="bg-dim">-</text>
+      <text y="180" class="bg-mid">1</text>
+      <text y="194" class="bg-mid">|</text>
+      <text y="208" class="bg-mid">/</text>
+      <text y="222" class="bg-mid">{</text>
+      <text y="236" class="bg-head">&amp;</text>
+      <text y="264" class="bg-dim">~</text>
+      <text y="292" class="bg-dim">-</text>
+      <text y="306" class="bg-dim">'</text>
+      <text y="320" class="bg-dim">`</text>
+      <text y="334" class="bg-dim">:</text>
+      <text y="348" class="bg-dim">;</text>
+      <text y="362" class="bg-dim">~</text>
+      <text y="376" class="bg-dim">;</text>
+      <text y="390" class="bg-dim">.</text>
+      <text y="404" class="bg-dim">.</text>
+      <text y="432" class="bg-dim">,</text>
+    </g>
+    <g id="s7">
+      <text y="68" class="bg-dim">~</text>
+      <text y="82" class="bg-mid">0</text>
+      <text y="96" class="bg-mid">&lt;</text>
+      <text y="110" class="bg-mid">0</text>
+      <text y="124" class="bg-mid">{</text>
+      <text y="138" class="bg-head">&gt;</text>
+      <text y="166" class="bg-mid">=</text>
+      <text y="180" class="bg-mid">\</text>
+      <text y="194" class="bg-mid">0</text>
+      <text y="208" class="bg-mid">}</text>
+      <text y="222" class="bg-head">1</text>
+      <text y="236" class="bg-dim">.</text>
+      <text y="264" class="bg-dim">'</text>
+      <text y="278" class="bg-dim">,</text>
+      <text y="292" class="bg-dim">,</text>
+      <text y="306" class="bg-dim">-</text>
+      <text y="320" class="bg-mid">1</text>
+      <text y="334" class="bg-mid">/</text>
+      <text y="348" class="bg-mid">0</text>
+      <text y="362" class="bg-mid">=</text>
+      <text y="376" class="bg-head">%</text>
+      <text y="390" class="bg-dim">`</text>
+      <text y="432" class="bg-dim">.</text>
+      <text y="446" class="bg-dim">-</text>
+    </g>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="979" height="429" rx="12" fill="url(#bg-glow)" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Background: Animated ASCII rain behind content -->
+  <g clip-path="url(#card-clip)" class="bg-ascii" aria-hidden="true">
+    <g transform="translate(14, 0)" class="layer-near">
+      <g class="rain" style="animation-duration: 12.5s; animation-delay: -23.1s;">
+        <use href="#s0" y="0"/>
+        <use href="#s0" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(41, 0)" class="layer-far">
+      <g class="rain" style="animation-duration: 7.5s; animation-delay: -1.52s;">
+        <use href="#s4" y="0"/>
+        <use href="#s4" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(68, 0)" class="layer-mid">
+      <g class="rain" style="animation-duration: 9.5s; animation-delay: -13.11s;">
+        <use href="#s7" y="0"/>
+        <use href="#s7" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(95, 0)" class="layer-far">
+      <g class="rain" style="animation-duration: 11s; animation-delay: -12.73s;">
+        <use href="#s2" y="0"/>
+        <use href="#s2" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(122, 0)" class="layer-near">
+      <g class="rain" style="animation-duration: 7.5s; animation-delay: -5.39s;">
+        <use href="#s6" y="0"/>
+        <use href="#s6" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(149, 0)" class="layer-far">
+      <g class="rain" style="animation-duration: 8.5s; animation-delay: -4.08s;">
+        <use href="#s1" y="0"/>
+        <use href="#s1" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(176, 0)" class="layer-mid">
+      <g class="rain" style="animation-duration: 11s; animation-delay: -0.04s;">
+        <use href="#s4" y="0"/>
+        <use href="#s4" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(203, 0)" class="layer-far">
+      <g class="rain" style="animation-duration: 14.5s; animation-delay: -20.14s;">
+        <use href="#s7" y="0"/>
+        <use href="#s7" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(230, 0)" class="layer-near">
+      <g class="rain" style="animation-duration: 14.5s; animation-delay: -18.78s;">
+        <use href="#s2" y="0"/>
+        <use href="#s2" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(257, 0)" class="layer-far">
+      <g class="rain" style="animation-duration: 11s; animation-delay: -1.47s;">
+        <use href="#s4" y="0"/>
+        <use href="#s4" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(284, 0)" class="layer-mid">
+      <g class="rain" style="animation-duration: 9.5s; animation-delay: -11.22s;">
+        <use href="#s0" y="0"/>
+        <use href="#s0" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(311, 0)" class="layer-far">
+      <g class="rain" style="animation-duration: 16.5s; animation-delay: -3.99s;">
+        <use href="#s3" y="0"/>
+        <use href="#s3" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(338, 0)" class="layer-near">
+      <g class="rain" style="animation-duration: 12.5s; animation-delay: -7.42s;">
+        <use href="#s5" y="0"/>
+        <use href="#s5" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(365, 0)" class="layer-far">
+      <g class="rain" style="animation-duration: 9.5s; animation-delay: -7.24s;">
+        <use href="#s0" y="0"/>
+        <use href="#s0" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(392, 0)" class="layer-mid">
+      <g class="rain" style="animation-duration: 12.5s; animation-delay: -3.05s;">
+        <use href="#s3" y="0"/>
+        <use href="#s3" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(419, 0)" class="layer-far">
+      <g class="rain" style="animation-duration: 14.5s; animation-delay: -26.33s;">
+        <use href="#s6" y="0"/>
+        <use href="#s6" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(446, 0)" class="layer-near">
+      <g class="rain" style="animation-duration: 14.5s; animation-delay: -25.28s;">
+        <use href="#s2" y="0"/>
+        <use href="#s2" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(473, 0)" class="layer-far">
+      <g class="rain" style="animation-duration: 12.5s; animation-delay: -7.22s;">
+        <use href="#s5" y="0"/>
+        <use href="#s5" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(500, 0)" class="layer-mid">
+      <g class="rain" style="animation-duration: 16.5s; animation-delay: -0.01s;">
+        <use href="#s0" y="0"/>
+        <use href="#s0" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(527, 0)" class="layer-far">
+      <g class="rain" style="animation-duration: 8.5s; animation-delay: -6.88s;">
+        <use href="#s2" y="0"/>
+        <use href="#s2" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(554, 0)" class="layer-near">
+      <g class="rain" style="animation-duration: 12.5s; animation-delay: -15.71s;">
+        <use href="#s6" y="0"/>
+        <use href="#s6" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(581, 0)" class="layer-far">
+      <g class="rain" style="animation-duration: 11s; animation-delay: -9.29s;">
+        <use href="#s0" y="0"/>
+        <use href="#s0" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(608, 0)" class="layer-mid">
+      <g class="rain" style="animation-duration: 12.5s; animation-delay: -11.36s;">
+        <use href="#s2" y="0"/>
+        <use href="#s2" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(635, 0)" class="layer-far">
+      <g class="rain" style="animation-duration: 8.5s; animation-delay: -10.54s;">
+        <use href="#s7" y="0"/>
+        <use href="#s7" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(662, 0)" class="layer-near">
+      <g class="rain" style="animation-duration: 12.5s; animation-delay: -15.93s;">
+        <use href="#s1" y="0"/>
+        <use href="#s1" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(689, 0)" class="layer-far">
+      <g class="rain" style="animation-duration: 9.5s; animation-delay: -1.68s;">
+        <use href="#s5" y="0"/>
+        <use href="#s5" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(716, 0)" class="layer-mid">
+      <g class="rain" style="animation-duration: 14.5s; animation-delay: -8.69s;">
+        <use href="#s6" y="0"/>
+        <use href="#s6" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(743, 0)" class="layer-far">
+      <g class="rain" style="animation-duration: 8.5s; animation-delay: -0.39s;">
+        <use href="#s1" y="0"/>
+        <use href="#s1" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(770, 0)" class="layer-near">
+      <g class="rain" style="animation-duration: 11s; animation-delay: -12.84s;">
+        <use href="#s4" y="0"/>
+        <use href="#s4" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(797, 0)" class="layer-far">
+      <g class="rain" style="animation-duration: 11s; animation-delay: -8.7s;">
+        <use href="#s7" y="0"/>
+        <use href="#s7" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(824, 0)" class="layer-mid">
+      <g class="rain" style="animation-duration: 12.5s; animation-delay: -4.67s;">
+        <use href="#s4" y="0"/>
+        <use href="#s4" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(851, 0)" class="layer-far">
+      <g class="rain" style="animation-duration: 11s; animation-delay: -10.38s;">
+        <use href="#s7" y="0"/>
+        <use href="#s7" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(878, 0)" class="layer-near">
+      <g class="rain" style="animation-duration: 8.5s; animation-delay: -10.5s;">
+        <use href="#s0" y="0"/>
+        <use href="#s0" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(905, 0)" class="layer-far">
+      <g class="rain" style="animation-duration: 16.5s; animation-delay: -27.53s;">
+        <use href="#s3" y="0"/>
+        <use href="#s3" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(932, 0)" class="layer-mid">
+      <g class="rain" style="animation-duration: 16.5s; animation-delay: -13.6s;">
+        <use href="#s6" y="0"/>
+        <use href="#s6" y="-448"/>
+      </g>
+    </g>
+    <g transform="translate(959, 0)" class="layer-far">
+      <g class="rain" style="animation-duration: 16.5s; animation-delay: -30.65s;">
+        <use href="#s1" y="0"/>
+        <use href="#s1" y="-448"/>
+      </g>
+    </g>
+    <rect x="0" y="0" width="980" height="430" fill="url(#readability-scrim)"/>
+  </g>
 
   <!-- Left: Approved direct-lit ASCII portrait (50x32) -->
   <g class="ascii" transform="translate(26, 26)">
@@ -62,11 +528,11 @@
     <text y="64"><tspan class="cc">. </tspan><tspan class="key">Role</tspan><tspan class="cc">: .................... </tspan><tspan class="val">Fullstack Software Engineer</tspan></text>
     <text y="84"><tspan class="cc">. </tspan><tspan class="key">Location</tspan><tspan class="cc">: .......................... </tspan><tspan class="val">Belém, PA, Brazil</tspan></text>
 
-    <text y="118"><tspan class="cc">. </tspan><tspan class="key">Languages</tspan><tspan class="cc">: .................... </tspan><tspan class="val">TypeScript, JavaScript</tspan></text>
-    <text y="138"><tspan class="cc">. </tspan><tspan class="key">Backend</tspan><tspan class="cc">: .............. </tspan><tspan class="val">Node.js, NestJS, Elysia, Redis</tspan></text>
-    <text y="158"><tspan class="cc">. </tspan><tspan class="key">Data</tspan><tspan class="cc">: ............. </tspan><tspan class="val">PostgreSQL, MySQL, MongoDB, Prisma</tspan></text>
+    <text y="118"><tspan class="cc">. </tspan><tspan class="key">Languages</tspan><tspan class="cc">: ................ </tspan><tspan class="val">TypeScript, JavaScript, Go</tspan></text>
+    <text y="138"><tspan class="cc">. </tspan><tspan class="key">Backend</tspan><tspan class="cc">: ..................... </tspan><tspan class="val">Node.js, NestJS, Elysia</tspan></text>
+    <text y="158"><tspan class="cc">. </tspan><tspan class="key">Data</tspan><tspan class="cc">: ...... </tspan><tspan class="val">PostgreSQL, MySQL, MongoDB, Redis, Prisma</tspan></text>
     <text y="178"><tspan class="cc">. </tspan><tspan class="key">Frontend</tspan><tspan class="cc">: ......... </tspan><tspan class="val">React, Next.js, Tailwind, TanStack</tspan></text>
-    <text y="198"><tspan class="cc">. </tspan><tspan class="key">Tools</tspan><tspan class="cc">: ............................ </tspan><tspan class="val">Docker, Git, Linux</tspan></text>
+    <text y="198"><tspan class="cc">. </tspan><tspan class="key">DevOps</tspan><tspan class="cc">: ...................... </tspan><tspan class="val">Docker, Git, Linux, AWS</tspan></text>
 
     <text y="234"><tspan class="hdr">- Contact</tspan><tspan class="sep"> ──────────────────────────────────────────────</tspan></text>
     <text y="258"><tspan class="cc">. </tspan><tspan class="key">Portfolio</tspan><tspan class="cc">: ....................... </tspan><tspan class="val">ruancostadev.com.br</tspan></text>
